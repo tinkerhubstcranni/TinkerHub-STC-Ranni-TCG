@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-const CARD_BACK_URL = '/assets/aistudio/Cosmic_Golden_Star_Emblem_81a225fc.png';
+const CARD_BACK_URL = './assets/aistudio/Cosmic_Golden_Star_Emblem_81a225fc.png';
 
 interface CardBackProps {
   rareGlow?: boolean;

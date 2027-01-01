@@ -38,15 +38,29 @@ export default function App() {
     timersRef.current = [];
   }, []);
 
-  // Preload card back and all 6 card images while the sealed pack sits on stage
+  // Preload card back and cards 1–6 sequentially after the pack cover renders first
   useEffect(() => {
-    const backImg = new Image();
-    backImg.src = '/assets/aistudio/Cosmic_Golden_Star_Emblem_81a225fc.png';
-    DECK_CARDS.forEach((card) => {
+    let cancelled = false;
+    const urls = [
+      './assets/aistudio/Cosmic_Golden_Star_Emblem_81a225fc.png',
+      ...DECK_CARDS.map((card) => card.imageUrl),
+    ];
+
+    const preloadNext = (idx: number) => {
+      if (cancelled || idx >= urls.length) return;
       const img = new Image();
-      img.src = card.imageUrl;
-    });
-    return () => clearTimers();
+      img.decoding = 'async';
+      img.onload = () => preloadNext(idx + 1);
+      img.onerror = () => preloadNext(idx + 1);
+      img.src = urls[idx];
+    };
+
+    const startId = window.setTimeout(() => preloadNext(0), 250);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(startId);
+      clearTimers();
+    };
   }, [clearTimers]);
 
   const getStageCenter = useCallback(() => {

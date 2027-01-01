@@ -3,7 +3,7 @@ import { soundEngine } from '../utils/soundEngine';
 
 export type PackPhase = 'sealed' | 'anticipate' | 'ripping';
 
-const PACK_COVER_URL = '/assets/aistudio/Core_Pack__Cosmic_Silhouettes_6c506b39.png';
+const PACK_COVER_URL = './assets/aistudio/Core_Pack__Cosmic_Silhouettes_6c506b39.png';
 
 interface BoosterPackProps {
   phase: PackPhase;
