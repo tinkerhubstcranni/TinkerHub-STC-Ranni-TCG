@@ -1,0 +1,6 @@
+{
+  "name": "Campus Card Pack",
+  "description": "An interactive foil card pack opening simulation with rip animations, synthesized sound effects, particle bursts, and a rare holographic card reveal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
